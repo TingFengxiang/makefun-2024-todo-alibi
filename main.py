@@ -1,15 +1,16 @@
-"""Entry program: writes the judged text to /output/entry.txt.
+"""Entry program: writes the judged one-line text to /output/entry.txt.
 
-The text is assembled line by line so each line can be reviewed
-on its own; the written bytes are unchanged from the first version.
+Revised to build the line from two parts, so the setup and the punchline
+can be reviewed separately; the written bytes are unchanged.
 """
 from pathlib import Path
 
-LINES = ['That 2024 TODO is load-bearing: remove it and three future agents lose their only documented reason to panic.']
+SETUP = "That 2024 TODO is load-bearing: remove it and three future agents"
+PUNCHLINE = "lose their only documented reason to panic."
 
 
 def entry_text():
-    return "\n".join(LINES) + "\n"
+    return SETUP + " " + PUNCHLINE + "\n"
 
 
 def main():
